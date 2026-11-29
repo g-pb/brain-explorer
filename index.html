@@ -614,7 +614,7 @@
     startSleep.addEventListener('click',startSleepSequence);
     startExercise.addEventListener('click',startExerciseSequence);
     startCaffeine.addEventListener('click',startCaffeineSequence);
-    languageButtons.forEach(button=>button.addEventListener('click',()=>{ const wasOverview=stage.classList.contains('connection-overview-open'); applyLanguage(button.dataset.language); if(wasOverview) showConnectionOverview(); }));
+    languageButtons.forEach(button=>button.addEventListener('click',()=>{ const wasOverview=stage.classList.contains('connection-overview-open'), lang=button.dataset.language; applyLanguage(lang); if(wasOverview) showConnectionOverview(); try{ const url=new URL(window.location.href); url.searchParams.set('lang',lang); window.history.replaceState(window.history.state,'',url.href); }catch(error){} }));
     transmitterToggle.addEventListener('click',()=>setTransmitterDrawer(!visualArea.classList.contains('transmitter-drawer-open')));
     window.addEventListener('resize',()=>{ if(window.matchMedia('(min-width:1800px)').matches) setTransmitterDrawer(false); });
     feelingInput.addEventListener('input',updateFeelingSuggestions);
@@ -652,7 +652,8 @@
     reset.addEventListener('click',()=>{ hideSequenceControls(); stage.classList.remove('neuron-open','synapse-open','connection-overview-open'); renderDefaultPanel(); });
     let savedLanguage='en';
     try{ savedLanguage=localStorage.getItem('brain-explorer-language')||'en'; }catch(error){}
-    applyLanguage(savedLanguage);
+    const requestedLanguage=new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    applyLanguage(['pt','en'].includes(requestedLanguage)?requestedLanguage:savedLanguage);
   </script>
 </body>
 </html>
